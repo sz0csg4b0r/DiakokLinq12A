@@ -22,7 +22,71 @@ namespace DiakokLinq12A
             Feladat02_A(diakok);
             Feladat02_B(diakok);
             Feladat03_A(diakok);
+            Feladat03_B(diakok);
+            Feladat04_A(diakok);
+            Feladat04_B(diakok);
+            Feladat05_A(diakok);
 
+
+        }
+
+        private static void Feladat05_A(List<Diakok> diakok)
+        {
+            bool vanE5 = false;
+            foreach (Diakok diak in diakok) {
+                if (diak.Atlag == 5)
+                {
+                    vanE5 = true;
+                    break;
+                }
+            }
+            Console.WriteLine(vanE5 ? "Van ötös diák" : "Nincs ötös diák");
+
+            bool vanEU14 = false;
+            foreach (Diakok diak in diakok)
+            {
+                if (diak.Eletkor < 14)
+                {
+                    vanEU14 |= true;
+                    break;
+                }
+            }
+            Console.WriteLine(vanE5 ? "Van ötös diák" : "Nincs ötös diák");
+
+
+
+        }
+
+        private static void Feladat04_B(List<Diakok> diakok)
+        {
+            var darab = diakok.Count(d => d.Atlag >= 4.0);
+            Console.WriteLine($"{darab} diák átlag legalább 4.0");
+        }
+
+        private static void Feladat04_A(List<Diakok> diakok)
+        {
+            int gyerekDb = 0;
+            foreach (var item in diakok)
+            {
+                if (item.Atlag >= 4)
+                {
+                    gyerekDb++;
+                }
+            }
+            Console.WriteLine($"{gyerekDb} diák átlag legalább 4.0");
+            Elvalaszto();
+        }
+
+        private static void Feladat03_B(List<Diakok> diakok)
+        {
+            var tizbee = diakok
+                .Where(d => d.Osztaly == "10.B")
+                .OrderByDescending(d => d.Atlag).ToList();
+            foreach (var t in tizbee)
+            {
+                Console.WriteLine(t);
+            }
+            Elvalaszto();
         }
 
         private static void Feladat03_A(List<Diakok> diakok)
@@ -40,11 +104,11 @@ namespace DiakokLinq12A
             {
                 for (int j = 0; j < tizbeee.Count - 1 - i; j++)
                 {
-                    if(tizbeee[j].Atlag > tizbeee[j + 1].Atlag)
+                    if (tizbeee[j].Atlag > tizbeee[j + 1].Atlag)
                     {
                         Diakok tmp = tizbeee[j];
                         tizbeee[j] = tizbeee[j + 1];
-                        tizbeee[j+1] = tmp;
+                        tizbeee[j + 1] = tmp;
                     }
                 }
             }
@@ -53,6 +117,7 @@ namespace DiakokLinq12A
             {
                 Console.WriteLine($"{d.Nev} - {d.Atlag}");
             }
+            Elvalaszto();
         }
 
         private static void Feladat02_B(List<Diakok> diakok)
